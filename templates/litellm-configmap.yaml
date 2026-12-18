@@ -29,6 +29,9 @@ data:
           {{- if .maxParallelRequests }}
           max_parallel_requests: {{ .maxParallelRequests }}
           {{- end }}
+          {{- if .dropParams }}
+          additional_drop_params: {{ toJson .dropParams }}
+          {{- end }}
         {{- if or .tpm .rpm }}
         model_info:
           {{- if .tpm }}
